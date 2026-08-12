@@ -1,0 +1,11 @@
+.mypy_cache/
+.poetry-cache/
+.poetry-config/
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+*.py[cod]
+poetry.toml
+.venv2/
+.env

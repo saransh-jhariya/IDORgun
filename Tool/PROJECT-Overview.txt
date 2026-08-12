@@ -1,0 +1,568 @@
+IDOR/BOLA Testing CLI Tool - Complete Documentation
+Introduction
+AuthBypass CLI is a specialized command-line tool designed for security researchers and penetration testers to systematically identify Insecure Direct Object Reference (IDOR) and Broken Object Level Authorization (BOLA) vulnerabilities in web applications and APIs. Unlike simplistic ID-swapping tools, AuthBypass CLI implements a deep authorization analysis methodology that understands application workflows, authorization models, and complex object relationships before testing for vulnerabilities.
+
+The tool follows a structured approach: mapping objects and workflows, understanding authorization boundaries, performing intelligent differential testing, and validating findings with high-confidence evidence before reporting. It's built for authorized bug bounty hunters and security professionals who need to find genuine authorization failures that automated scanners typically miss.
+
+Tech Stack
+Core Technologies
+Language: Python 3.11+
+
+HTTP Engine: httpx (async HTTP client with HTTP/2 support)
+
+CLI Framework: Typer + Rich (beautiful terminal UI)
+
+Data Analysis: Pandas, NumPy
+
+Pattern Matching: Custom regex engine + AST parsing
+
+Storage: SQLite (session data) + JSON (export/import)
+
+Key Libraries
+pyyaml: Configuration and template management
+
+pydantic: Data validation and settings management
+
+jinja2: Request templating
+
+cryptography: Secure token/credential storage
+
+beautifulsoup4: HTML parsing for web apps
+
+graphql-core: GraphQL query analysis
+
+jwt: JWT token decoding and analysis
+
+textdistance: Response similarity comparison
+
+matplotlib/seaborn: Differential analysis visualization
+
+click: Command completion
+
+Development Tools
+pytest: Testing framework
+
+black/isort/ruff: Code formatting and linting
+
+mypy: Static type checking
+
+pre-commit: Git hooks
+
+poetry: Dependency management
+
+docker: Containerization
+
+github-actions: CI/CD
+
+Product Requirements Document (PRD)
+Product Overview
+Product Name: AuthBypass CLI
+Version: 1.0.0
+Target Audience: Security researchers, bug bounty hunters, penetration testers
+License: MIT
+
+Core Objectives
+Reduce false-positive IDOR reports by 80% through intelligent authorization analysis
+
+Automate the tedious aspects of authorization testing while keeping humans in the loop
+
+Discover workflow-level and multi-step authorization bypasses
+
+Generate evidence-rich reports suitable for bug bounty submissions
+
+Support modern API architectures (REST, GraphQL, gRPC)
+
+Functional Requirements
+FR-1: Project Initialization
+Initialize new testing projects with scope definitions
+
+Import HAR files, Burp Suite exports, Postman collections
+
+Define authentication contexts (user roles, sessions, tokens)
+
+Configure target application endpoints and domains
+
+FR-2: Object & Workflow Mapping
+Automatically extract object identifiers from requests/responses
+
+Build object relationship graphs (parent-child, cross-references)
+
+Track objects across multi-step workflows
+
+Classify objects by sensitivity and security impact
+
+Identify authorization boundaries (user, team, org, tenant)
+
+FR-3: Authorization Model Discovery
+Analyze authentication mechanisms (cookies, tokens, headers)
+
+Detect authorization patterns (middleware, decorators, guards)
+
+Compare authorization behavior across different roles
+
+Map permission models through endpoint analysis
+
+Identify authorization inconsistencies (web vs mobile API)
+
+FR-4: Intelligent Testing Engine
+Multi-session testing with different auth contexts
+
+Differential testing matrix generation
+
+Automatic response comparison (status, body, headers, length)
+
+Pattern-based sensitive data detection
+
+Adaptive testing based on initial findings
+
+Rate limiting and throttling awareness
+
+Non-destructive testing modes (GET-only, read-only)
+
+FR-5: Workflow Analysis
+Track objects through create→read→update→delete cycles
+
+Test authorization at each workflow step
+
+Detect parent-child authorization bypasses
+
+Identify state-changing operations without proper auth
+
+Test shared resource escalation paths
+
+FR-6: Evidence Collection
+Capture full request/response pairs
+
+Generate diff comparisons between authorized/unauthorized access
+
+Record timing and sequence information
+
+Store screenshots (if browser automation enabled)
+
+Create reproducible test cases
+
+FR-7: Reporting
+Generate structured finding reports
+
+Provide confidence scoring (HIGH/MEDIUM/LOW)
+
+Include attack path narratives
+
+Auto-generate false-positive analysis
+
+Export in multiple formats (JSON, Markdown, HTML, PDF)
+
+Bug bounty platform templates (HackerOne, Bugcrowd)
+
+FR-8: Safety & Ethics
+Scope enforcement mechanisms
+
+Destructive test confirmation prompts
+
+Rate limiting compliance
+
+Sensitive data masking in reports
+
+Audit logging of all test actions
+
+Easy rollback/disconnection options
+
+Non-Functional Requirements
+NFR-1: Performance
+Handle 10,000+ requests per session
+
+Concurrent testing with configurable workers (1-50)
+
+Memory efficient for large API surfaces
+
+Session persistence for long-running tests
+
+NFR-2: Usability
+Intuitive CLI with progressive complexity
+
+Interactive mode for exploratory testing
+
+Rich terminal UI with real-time progress
+
+Comprehensive built-in help
+
+Cheat sheets and quick-start guides
+
+NFR-3: Extensibility
+Plugin system for custom checks
+
+Template-based request generation
+
+Custom sensitive data detectors
+
+Webhook integrations for notifications
+
+NFR-4: Security
+Encrypted storage of auth tokens
+
+No data exfiltration
+
+Local-only operation (no cloud dependency)
+
+Clear scope boundaries
+
+User Stories
+As a bug bounty hunter, I want to import my Burp Suite traffic and automatically identify potential IDOR endpoints so I can focus my manual testing efforts.
+
+As a penetration tester, I want to test authorization across multiple user roles simultaneously to identify privilege escalation paths.
+
+As a security researcher, I want to track objects through complex workflows to find authorization gaps that occur only in specific states.
+
+As a team lead, I want reproducible test cases and evidence-rich reports so my team can validate findings before submission.
+
+As a junior tester, I want guided workflows that teach me deep authorization testing methodology while I use the tool.
+
+Success Metrics
+False positive rate below 20%
+
+Average time-to-finding reduced by 60%
+
+Detection of workflow-level IDORs (missed by 90% of automated tools)
+
+User satisfaction rating >4.5/5
+
+Community plugin contributions within 6 months
+
+Usage Guide
+Installation
+bash
+# Using pip
+pip install authbypass-cli
+
+# Using poetry
+poetry add authbypass-cli
+
+# Using docker
+docker pull authbypass/cli:latest
+
+# From source
+git clone https://github.com/authbypass/cli.git
+cd cli
+poetry install
+Quick Start
+bash
+# Initialize a new project
+authbypass init my-project --scope "*.example.com"
+
+# Import traffic from Burp Suite
+authbypass import burp --file traffic.xml --project my-project
+
+# Define authentication contexts
+authbypass auth add --name "user-alice" --token "Bearer eyJ..." --role user
+authbypass auth add --name "user-bob" --token "Bearer eyJ..." --role user
+authbypass auth add --name "admin" --token "Bearer eyJ..." --role admin
+
+# Discover objects and relationships
+authbypass discover --project my-project --depth 3
+
+# Run authorization analysis
+authbypass analyze --project my-project --contexts user-alice,user-bob,admin
+
+# Generate report
+authbypass report --project my-project --format html --output findings.html
+Workflow Examples
+Example 1: Basic IDOR Testing
+bash
+# Test a specific endpoint with multiple user contexts
+authbypass test endpoint \
+  --method GET \
+  --url "https://api.example.com/users/{user_id}/documents/{doc_id}" \
+  --param user_id:100,101,102 \
+  --param doc_id:500,501,502 \
+  --contexts user-alice,user-bob \
+  --compare responses \
+  --detect-sensitive-data
+Example 2: Workflow-Level Testing
+bash
+# Define a multi-step workflow
+authbypass workflow create "share-document" \
+  --step "create:POST /api/documents" \
+  --step "share:POST /api/documents/{doc_id}/share" \
+  --step "access:GET /api/shared/{share_token}" \
+  --step "delete:DELETE /api/documents/{doc_id}"
+
+# Test authorization at each step
+authbypass workflow test "share-document" \
+  --contexts user-alice,user-bob \
+  --track-objects document_id,share_token
+Example 3: Differential Testing Matrix
+bash
+# Create a comprehensive test matrix
+authbypass matrix create \
+  --objects "orders:1001,1002,1003" \
+  --operations "GET,PUT,DELETE" \
+  --contexts "user-alice,user-bob,admin" \
+  --endpoint "/api/orders/{order_id}" \
+  --compare-all \
+  --output matrix.csv
+Configuration Example
+yaml
+# authbypass.yaml
+project:
+  name: "E-Commerce API Testing"
+  scope:
+    - "https://api.shop.example.com/*"
+    - "https://admin.shop.example.com/*"
+  exclude:
+    - "https://api.shop.example.com/health"
+    - "https://api.shop.example.com/public/*"
+
+authentication:
+  contexts:
+    - name: "customer-alice"
+      type: bearer
+      token: "${ALICE_TOKEN}"
+      role: customer
+    
+    - name: "customer-bob"
+      type: bearer
+      token: "${BOB_TOKEN}"
+      role: customer
+    
+    - name: "admin"
+      type: cookie
+      value: "session=${ADMIN_SESSION}"
+      role: admin
+
+testing:
+  sensitivity: high  # low, medium, high
+  max_concurrent: 10
+  rate_limit: 60  # requests per minute
+  destructive: false  # Disallow DELETE/PUT by default
+  compare:
+    status_codes: true
+    response_body: true
+    response_length: true
+    response_headers: true
+    timing: true
+
+detection:
+  sensitive_data:
+    - pattern: "\\b\\d{16}\\b"  # Credit card
+      type: financial
+    
+    - pattern: "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b"  # Email
+      type: pii
+    
+    - pattern: "password|secret|token|key"
+      type: credentials
+      case_sensitive: false
+
+reporting:
+  formats:
+    - json
+    - markdown
+    - html
+  
+  templates:
+    finding: "hackerone"  # hackerone, bugcrowd, custom
+  
+  output_dir: "./reports"
+  
+  mask_sensitive: true
+  
+  confidence_threshold: medium  # Only report medium/high confidence
+
+plugins:
+  enabled:
+    - jwt-analyzer
+    - graphql-scanner
+    - swagger-parser
+  
+  custom:
+    - path: "./plugins/custom_checks.py"
+Interactive Mode
+bash
+# Start interactive session
+authbypass interactive
+
+# Inside interactive shell:
+>> load project my-project
+>> auth use customer-alice
+>> discover endpoints --recent
+>> test endpoint GET /api/users/123/profile --compare-with customer-bob
+>> analyze finding --id 42
+>> report generate --format markdown
+Advanced Features
+Custom Sensitive Data Detectors
+python
+# custom_detector.py
+from authbypass.detectors import SensitiveDataDetector
+
+class CustomPIIDetector(SensitiveDataDetector):
+    def detect(self, response) -> List[Finding]:
+        findings = []
+        # Custom PII detection logic
+        if "social_security" in response.text:
+            findings.append(Finding(
+                type="SSN",
+                confidence="high",
+                location=response.url
+            ))
+        return findings
+
+# Register the detector
+# authbypass detector add --plugin custom_detector.py
+Workflow Templates
+yaml
+# templates/e-commerce-workflow.yaml
+name: "E-Commerce Order Flow"
+steps:
+  - name: "create_cart"
+    request:
+      method: POST
+      url: "/api/cart"
+      body:
+        product_id: "{product_id}"
+        quantity: 1
+    
+  - name: "checkout"
+    request:
+      method: POST
+      url: "/api/orders"
+      body:
+        cart_id: "{cart_id}"
+        payment_method: "card_xxx"
+    
+  - name: "view_order"
+    request:
+      method: GET
+      url: "/api/orders/{order_id}"
+    
+  - name: "cancel_order"
+    request:
+      method: DELETE
+      url: "/api/orders/{order_id}"
+
+tracked_objects:
+  - cart_id
+  - order_id
+
+auth_boundaries:
+  - step: view_order
+    expected: "Only order owner and admin"
+  - step: cancel_order
+    expected: "Only order owner (within 30 minutes)"
+Output and Reporting
+The tool generates comprehensive reports:
+
+markdown
+# IDOR Finding Report
+
+## Finding: Unauthorized Order Access via ID Manipulation
+
+**Confidence**: HIGH  
+**Severity**: Critical  
+**Endpoint**: `GET /api/v2/orders/{order_id}/details`  
+**HTTP Method**: GET  
+
+### Summary
+The order details endpoint fails to verify that the requesting user owns 
+the specified order, allowing any authenticated user to view any order's 
+complete details including customer PII.
+
+### Evidence
+- **Alice's Order (ID: 1001)** accessed by Bob:
+  - Response: 200 OK (Same as Alice)
+  - Sensitive data exposed: Customer name, address, payment last4
+  - Response length: 2,847 bytes (identical to authorized response)
+  
+### Attack Path
+1. Authenticate as User B (customer-bob)
+2. Request `GET /api/v2/orders/1001/details`
+3. Response contains full order details belonging to User A
+
+### False-Positive Analysis
+- Not a public endpoint (requires authentication)
+- Not an admin feature (admin has separate endpoint)
+- No sharing mechanism exists for orders
+- Order 1001 is confirmed to belong to User A only
+
+### Remediation
+Implement server-side authorization check:
+\`\`\`python
+if order.user_id != request.user.id:
+    raise HTTPException(status_code=403)
+\`\`\`
+Best Practices
+Always obtain proper authorization before testing
+
+Start with read-only testing before attempting mutations
+
+Use test accounts that can't access real user data
+
+Monitor rate limits to avoid service disruption
+
+Validate findings manually before reporting
+
+Document your testing methodology for reproducibility
+
+Respect scope boundaries strictly
+
+Clean up test data when possible
+
+Report responsibly following the platform's guidelines
+
+Troubleshooting
+bash
+# Enable verbose logging
+authbypass --verbose test endpoint ...
+
+# Debug specific request
+authbypass debug request --id 1234 --show-headers --show-body
+
+# Validate configuration
+authbypass config validate
+
+# Test authentication
+authbypass auth test --context customer-alice
+
+# Check rate limits
+authbypass monitor rate-limits --project my-project
+Project Structure
+text
+authbypass-cli/
+├── authbypass/
+│   ├── __init__.py
+│   ├── cli.py                 # Main CLI entry point
+│   ├── config.py              # Configuration management
+│   ├── core/
+│   │   ├── engine.py          # Testing engine
+│   │   ├── session.py         # Session management
+│   │   └── discovery.py       # Object/workflow discovery
+│   ├── analyzers/
+│   │   ├── authorization.py   # Auth model analysis
+│   │   ├── differential.py    # Differential testing
+│   │   └── workflow.py        # Workflow analysis
+│   ├── detectors/
+│   │   ├── sensitive_data.py  # PII/sensitive data detection
+│   │   └── patterns.py        # Vulnerability patterns
+│   ├── reporters/
+│   │   ├── json_reporter.py
+│   │   ├── markdown_reporter.py
+│   │   └── html_reporter.py
+│   ├── importers/
+│   │   ├── burp.py
+│   │   ├── har.py
+│   │   └── postman.py
+│   └── utils/
+│       ├── http.py            # HTTP utilities
+│       ├── compare.py         # Response comparison
+│       └── storage.py         # Data persistence
+├── templates/
+│   ├── workflows/             # Workflow templates
+│   ├── reports/               # Report templates
+│   └── configs/               # Configuration templates
+├── plugins/                   # Plugin directory
+├── tests/                     # Test suite
+├── docs/                      # Documentation
+├── pyproject.toml
+├── Dockerfile
+└── README.md
+This comprehensive tool transforms the deep authorization analysis methodology into a practical, automated CLI tool that helps security researchers find genuine IDOR/BOLA vulnerabilities while maintaining high standards for evidence quality and false-positive reduction.
+

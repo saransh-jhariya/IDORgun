@@ -1,0 +1,42 @@
+{
+  "info": {
+    "name": "Example API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get User Profile",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "https://api.example.com/api/users/{{user_id}}/profile",
+              "protocol": "https",
+              "host": ["api", "example", "com"],
+              "path": ["api", "users", "{{user_id}}", "profile"]
+            },
+            "header": [
+              {"key": "Accept", "value": "application/json"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Order",
+      "request": {
+        "method": "POST",
+        "url": "https://api.example.com/api/orders",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product_id\": 42, \"quantity\": 1}"
+        }
+      }
+    }
+  ]
+}

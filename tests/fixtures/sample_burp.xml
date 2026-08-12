@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<items burpVersion="2024.1" exportTime="Mon Oct 14 10:00:00 UTC 2024">
+  <item>
+    <time>Mon Oct 14 10:00:00 UTC 2024</time>
+    <url>https://api.example.com/api/users/101/profile</url>
+    <host ip="93.184.216.34">api.example.com</host>
+    <port>443</port>
+    <protocol>https</protocol>
+    <method>GET</method>
+    <path>/api/users/101/profile</path>
+    <extension>null</extension>
+    <request base64="true">R0VUIC9hcGkvdXNlcnMvMTAxL3Byb2ZpbGUgSFRUUC8xLjENCkhvc3Q6IGFwaS5leGFtcGxlLmNvbQ0KQXV0aG9yaXphdGlvbjogQmVhcmVyIGV5SjBaWE4wSWpvaWRHOXJaVzRpZlENCkFjY2VwdDogYXBwbGljYXRpb24vanNvbg0KDQo=</request>
+    <status>200</status>
+    <responselength>245</responselength>
+    <mimetype>JSON</mimetype>
+    <response base64="true">SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb24NCg0KeyJ1c2VyX2lkIjogMTAxLCAibmFtZSI6ICJBbGljZSBTbWl0aCIsICJlbWFpbCI6ICJhbGljZUBleGFtcGxlLmNvbSJ9</response>
+    <comment></comment>
+  </item>
+  <item>
+    <time>Mon Oct 14 10:00:01 UTC 2024</time>
+    <url>https://api.example.com/api/orders/5001</url>
+    <host ip="93.184.216.34">api.example.com</host>
+    <port>443</port>
+    <protocol>https</protocol>
+    <method>GET</method>
+    <path>/api/orders/5001</path>
+    <extension>null</extension>
+    <request base64="true">R0VUIC9hcGkvb3JkZXJzLzUwMDEgSFRUUC8xLjENCkhvc3Q6IGFwaS5leGFtcGxlLmNvbQ0KQXV0aG9yaXphdGlvbjogQmVhcmVyIGV5SjBaWE4wSWpvaWRHOXJaVzRpZlENCkFjY2VwdDogYXBwbGljYXRpb24vanNvbg0KDQo=</request>
+    <status>200</status>
+    <responselength>189</responselength>
+    <mimetype>JSON</mimetype>
+    <response base64="true">SFRUUC8xLjEgMjAwIE9LDQpDb250ZW50LVR5cGU6IGFwcGxpY2F0aW9uL2pzb24NCg0KeyJvcmRlcl9pZCI6IDUwMDEsICJ0b3RhbCI6IDk5Ljk5LCAic3RhdHVzIjogInNoaXBwZWQifQ==</response>
+    <comment></comment>
+  </item>
+</items>

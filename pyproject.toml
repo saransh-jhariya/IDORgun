@@ -1,0 +1,94 @@
+[tool.poetry]
+name = "authbypass-cli"
+version = "0.1.0"
+description = "Authorized differential authorization testing CLI for IDOR and BOLA workflows."
+authors = ["AuthBypass Contributors"]
+license = "MIT"
+readme = "README.md"
+packages = [{ include = "authbypass" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+typer = "^0.12.5"
+rich = "^13.9.4"
+httpx = { version = "^0.27.2", extras = ["http2"] }
+pydantic = "^2.9.2"
+pyyaml = "^6.0.2"
+jinja2 = "^3.1.4"
+cryptography = "^43.0.3"
+beautifulsoup4 = "^4.12.3"
+graphql-core = "^3.2.5"
+pyjwt = "^2.9.0"
+textdistance = "^4.6.3"
+
+[tool.poetry.group.analysis]
+optional = true
+
+[tool.poetry.group.analysis.dependencies]
+pandas = "^2.2.3"
+numpy = "^2.1.2"
+matplotlib = "^3.9.2"
+seaborn = "^0.13.2"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3.3"
+pytest-cov = "^5.0.0"
+pytest-asyncio = "^0.24.0"
+black = "^24.10.0"
+isort = "^5.13.2"
+ruff = "^0.7.1"
+mypy = "^1.12.0"
+pre-commit = "^4.0.1"
+
+[tool.poetry.scripts]
+authbypass = "authbypass.cli:app"
+
+[build-system]
+requires = ["poetry-core>=1.9.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+exclude = '''
+/(
+    \.git
+  | \.mypy_cache
+  | \.poetry-cache
+  | \.poetry-config
+  | \.pytest_cache
+  | \.ruff_cache
+  | \.venv
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 88
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+exclude = [
+    ".git",
+    ".mypy_cache",
+    ".poetry-cache",
+    ".poetry-config",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "C4"]
+ignore = []
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["authbypass"]
+
+[tool.pytest.ini_options]
+addopts = "-q --cov=authbypass --cov-report=term-missing"
+testpaths = ["tests"]
+asyncio_mode = "auto"
